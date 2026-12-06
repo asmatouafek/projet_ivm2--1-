@@ -69,7 +69,8 @@ def plot_xE(xE, problem, out, x_min=0.05, x_max=0.95):
 
 
 def plot_sensitivity(path="sensitivity.csv", out="sensitivity.png"):
-    rows = list(csv.DictReader(open(path)))
+    with open(path) as f:
+        rows = list(csv.DictReader(f))
     params = []
     for r in rows:
         if r["param"] not in params:

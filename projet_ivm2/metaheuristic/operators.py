@@ -48,11 +48,14 @@ def order_crossover(parent1, parent2, p_c, rng=None):
         return parent1.copy(), parent2.copy()
 
     def ox(p1, p2):
-        child = -np.ones(n, dtype=int)
+        child = np.empty(n, dtype=int)
         child[i:j + 1] = p1[i:j + 1]
         used = np.zeros(n, dtype=bool)
         used[p1[i:j + 1]] = True
-        child[child == -1] = p2[~used[p2]]
+        p2_rot = np.concatenate([p2[j + 1:], p2[:j + 1]])
+        rem = p2_rot[~used[p2_rot]]
+        pos = np.concatenate([np.arange(j + 1, n), np.arange(0, i)])
+        child[pos] = rem
         return child
 
     return ox(parent1, parent2), ox(parent2, parent1)

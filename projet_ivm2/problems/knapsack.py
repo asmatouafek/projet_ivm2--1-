@@ -8,7 +8,8 @@ class KnapsackProblem:
         rng = np.random.default_rng(seed)
         self.values = rng.integers(1, 100, size=n_items)
         self.weights = rng.integers(1, 50, size=n_items)
-        self.capacity = capacity if capacity else int(0.5 * self.weights.sum())
+        self.capacity = capacity if capacity is not None else int(0.5 * self.weights.sum())
+        self.penalty = 100.0
         self.dim = n_items
 
     def init_population(self, n, rng):
@@ -18,7 +19,7 @@ class KnapsackProblem:
         X = np.atleast_2d(X)
         w = X @ self.weights
         v = X @ self.values
-        return -v + np.maximum(0, w - self.capacity) * 10.0
+        return -v + np.maximum(0, w - self.capacity) * self.penalty
 
     def evaluate(self, x):
         return float(self.evaluate_pop(x)[0])

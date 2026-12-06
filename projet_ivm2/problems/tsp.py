@@ -25,7 +25,8 @@ class TSPProblem:
         self.coords = coords
         self.n = len(coords)
         diff = coords[:, None, :] - coords[None, :, :]
-        self.dist = np.linalg.norm(diff, axis=2)
+        # Convention TSPLIB EUC_2D : arrondi à l'entier le plus proche
+        self.dist = np.floor(np.linalg.norm(diff, axis=2) + 0.5)
 
     def init_population(self, n, rng):
         return np.array([rng.permutation(self.n) for _ in range(n)])
