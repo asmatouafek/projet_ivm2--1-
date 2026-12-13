@@ -1,4 +1,4 @@
-# Projet IVM2 — Théorie des jeux dans une métaheuristique
+#  Théorie des jeux dans une métaheuristique
 
 AG hybride dont la proportion d'exploration x_E est pilotée par un **jeu
 évolutionnaire à deux stratégies (Exploration / eXploitation)** et la
